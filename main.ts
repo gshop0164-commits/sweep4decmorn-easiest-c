@@ -25,6 +25,12 @@ import { dirname } from "node:path";
 
 const WORD = "Petrichor";
 
+// Gate check: the bounty requires 1-280 characters of non-whitespace
+// text. "Petrichor" is 9 characters, so it sits safely inside the gate.
+if (WORD.trim().length < 1 || WORD.length > 280) {
+  throw new Error("entry word outside the 1-280 character gate");
+}
+
 // The grader runs this in a sandbox where the output path is
 // /output/entry.txt. OUTPUT_PATH exists only so the entry can be
 // smoke-tested locally without touching the sandbox path.
